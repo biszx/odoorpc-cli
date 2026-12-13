@@ -135,6 +135,7 @@ class FakeClient:
             "name": {"string": "Title", "type": "char"},
             "description": {"string": "Description", "type": "html"},
             "result": {"string": "Expected Result", "type": "html"},
+            "datas": {"string": "File Content", "type": "binary"},
         }
 
     def model_search(self, query: str):
