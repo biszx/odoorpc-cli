@@ -30,7 +30,7 @@ Releases are cut with git flow and published by CI — never by hand.
 
 1. `git flow init -d` if the repo is not already initialized, then `git flow release start <version>`.
 2. Bump the version with `./scripts/bump_version.sh <version>`. It updates both `odoorpc_cli/__init__.py` and `tap/Formula/odoorpc_cli.rb`. Check the two agree afterwards — they have drifted before, with the formula left behind.
-3. Commit as `REL: Bump version to <version>`, then `GIT_EDITOR=true git flow release finish --no-ff -M "Merge branch 'release/<version>'" <version>`.
+3. Commit as `CHORE: Bump version to <version>` (the commit hook accepts only the git-conventions types, and `REL` is not one), then `GIT_EDITOR=true git flow release finish --no-ff -M "Merge branch 'release/<version>'" <version>`.
 4. `git push origin main develop --tags`.
 
 Pushing the tag is the whole release. `.github/workflows/release.yml` builds the Windows installer, publishes to PyPI, and generates the release notes with the opencode CLI, then creates the GitHub release from them.
