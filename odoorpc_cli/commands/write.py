@@ -1,6 +1,6 @@
 import click
 
-from odoorpc_cli.tools import html_images
+from odoorpc_cli.tools import binary_files, html_images
 from odoorpc_cli.tools.click_types import JSON
 from odoorpc_cli.tools.output import echo_json
 
@@ -45,6 +45,7 @@ def write(
 
     field_meta = client.model_field(model)
     try:
+        binary_files.inline_files(field_meta, vals)
         for field in [f for f in vals if html_images.is_html_field(field_meta, f)]:
             if vals[field]:
                 vals[field] = html_images.inline_images(vals[field])
